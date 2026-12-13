@@ -1,43 +1,37 @@
 # bot.shpx.dev
 
-Bot WhatsApp personnel, auto-hébergé, sans navigateur (client protocole Baileys).
+Self-hosted WhatsApp bot really open source. Powered by [baileys](https://github.com/WhiskeySockets/Baileys).
 
-> **Version modifiée, non officielle, de [Raganork-MD](https://github.com/souravkl11/raganork-md) par Sourav K**, publiée sous GPL-3.0 avec les conditions additionnelles du fichier `NOTICE` (voir `LICENSE` et `NOTICE`). Le README d'origine reste dans `readme.md`.
+## Disclaimer
 
-## Modifications par rapport à l'original
+This project is provided "as is", without warranty of any kind (see the GPL-3.0 `LICENSE`, sections 15 and 16). It is not affiliated with, endorsed by or connected to WhatsApp or Meta Platforms, Inc.
 
-- `core/private.js` (module obfusqué qui appelait le backend privé de l'auteur) remplacé par un module neutre : les appels vers ce backend (sessions, flux d'annonces, API tierces) sont supprimés.
-- Connexion directe par code d'appairage ou QR (`SESSION=pair` / `qr`), sans générateur de sessions tiers.
-- Mises à jour automatiques du bot désactivées (`AUTO_UPDATE=false`).
-- Déploiement Docker (`Dockerfile.fork`, `compose.yml`).
-- CI GitHub : test de chargement des plugins, suivi des dépendances (Dependabot), synchronisation hebdomadaire avec le dépôt d'origine.
+It relies on an unofficial client (Baileys) that implements the WhatsApp Web protocol without WhatsApp's approval. Using unofficial clients goes against WhatsApp's Terms of Service. **Your WhatsApp account can be restricted or permanently banned, with no warning, even with moderate use.** This risk is known and accepted by anyone running this bot, and it is higher with high-volume sending, messages to people who do not know you, and repeated automated group actions.
 
-### Fonctions indisponibles
+You use this software entirely at your own risk. The maintainers and contributors are not responsible for banned or restricted accounts, lost chats, contacts or data, or any other damage resulting from its use. Use a secondary number you can afford to lose, and do not use the bot for spam, unsolicited bulk messages or scraping. You are also responsible for complying with the laws that apply to you, including the privacy of the people you message and moderate.
 
-Celles qui passaient par le backend de l'auteur répondent « feature unavailable » : téléchargeurs TikTok, Instagram, Facebook, Pinterest, Spotify, paroles, reconnaissance musicale, certaines voix TTS, `attp`, conversion webp vers mp4. Le reste du bot (groupes, antispam, antidemote, planification, filtres, avertissements) ne dépend pas de ce module.
+## Deployment (server with Docker)
 
-## Déploiement (serveur avec Docker)
-
-Prérequis : Docker et le plugin Compose.
+Requirements: Docker and the Compose plugin.
 
 ```bash
 git clone https://github.com/SHPXd/bot.shpx.dev.git /opt/bot
 cd /opt/bot
 cp .env.example .env
-nano .env                      # numéro, DATA_DIR
+nano .env                      # number, DATA_DIR
 sudo mkdir -p /opt/raganork-data
 sudo chown "$USER": /opt/raganork-data
 docker compose up -d --build
-docker logs -f bot-shpx        # le code d'appairage s'affiche ici
+docker logs -f bot-shpx        # the pairing code is printed here
 ```
 
-Sur ton téléphone : WhatsApp → Appareils connectés → Associer un appareil → Associer avec un numéro de téléphone, puis saisis le code affiché.
+On your phone: WhatsApp → Linked devices → Link a device → Link with phone number instead, then enter the code shown.
 
-La session est enregistrée dans la base (`$DATA_DIR/bot.db`) : les redémarrages et les reconstructions de l'image ne demandent pas de nouveau code.
+The session is saved in the database (`$DATA_DIR/bot.db`): restarts and rebuilds do not ask for a new code.
 
-Utilise de préférence un **compte WhatsApp secondaire**. Les clients non officiels sont contraires aux conditions de WhatsApp et un compte peut être restreint ou banni, surtout avec des envois en volume.
+Preferably use a **secondary WhatsApp number**. Unofficial clients go against WhatsApp's terms, and an account can be restricted or banned if its looks automated.
 
-### Commandes utiles
+### Useful commands
 
 ```bash
 docker compose ps
@@ -46,9 +40,9 @@ docker compose restart
 docker compose down
 ```
 
-## Mises à jour
+## Updates
 
-Dans ce dépôt (le tien) :
+In this repository (your own):
 
 ```bash
 cd /opt/bot
@@ -56,13 +50,13 @@ git pull origin main
 docker compose up -d --build
 ```
 
-- **Dependabot** ouvre des pull requests pour les dépendances. `deps-check` doit être vert avant de fusionner. Baileys a sa propre pull request, à tester avec un compte secondaire.
-- **sync-upstream** fusionne chaque semaine le dépôt d'origine dans une branche de relecture. Relire le diff : nouveaux appels réseau, nouvelles fonctions du backend (`.ci/known-backend-calls.txt`), changements de l'updater.
-- Les versions majeures de `jimp`, `protobufjs`, `pm2` et `simple-git` sont ignorées exprès : leur API change et casse le code.
+- **Dependabot** opens pull requests for dependencies. `deps-check` must be green before merging. Baileys gets its own pull request, to be tested with a secondary account.
+- **sync-upstream** merges the original repository into a review branch every week. Review the diff: new network calls, new backend functions (`.ci/known-backend-calls.txt`), updater changes.
+- Major versions of `jimp`, `protobufjs`, `pm2` and `simple-git` are ignored on purpose: their API changes and breaks the code.
 
-## Sauvegarde
+## Backup
 
-Arrêter le conteneur avant de copier la base :
+Stop the container before copying the database:
 
 ```bash
 docker compose stop
@@ -72,20 +66,35 @@ docker compose start
 
 ## Configuration
 
-Les variables se mettent dans `.env` (lu par `compose.yml`) ou dans la section `environment`. La liste complète des réglages du bot est dans `readme.md` (section Configuration).
+Set variables in `.env` or in the `environment` section. The full list of bot settings is in `readme.md` (Configuration section).
 
-| Variable | Rôle |
+| Variable | Purpose |
 | --- | --- |
-| `PAIRING_NUMBER` | Numéro à lier, format international sans `+` |
-| `SESSION` | `pair` (code) ou `qr` |
-| `DATA_DIR` | Dossier de la base sur l'hôte |
-| `TZ` | Fuseau horaire |
-| `AUTO_UPDATE` | Laissé à `false` : l'updater de l'original tirerait le code de son dépôt |
+| `PAIRING_NUMBER` | Number to link, international format without `+` |
+| `SESSION` | `pair` (code) or `qr` |
+| `DATA_DIR` | Database folder on the host |
+| `TZ` | Time zone |
+| `AUTO_UPDATE` | Keep at `false`: the original updater would pull code from its repository |
 
-Ne lance pas la commande `.update` du bot, pour la même raison.
+Do not run the bot's `.update` command, for the same reason.
 
-## Sécurité
+> Modified, unofficial version of [Raganork-MD](https://github.com/souravkl11/raganork-md) by Sourav K, published under GPL-3.0 with the additional terms in the `NOTICE` file (see `LICENSE` and `NOTICE`).
 
-- Ne jamais committer `.env` ni les fichiers `*.db` (déjà ignorés par `.gitignore`).
-- N'installer Baileys que depuis le paquet officiel `baileys` (dépôt WhiskeySockets/Baileys), version épinglée dans `package.json`.
-- `plugins/external-plugin.js` permet d'installer du code depuis une URL : ne l'utiliser que pour du code que tu as relu.
+## Changes from the original
+
+- `core/private.js` (an obfuscated proprietary module that called the author's private backend) replaced with a neutral module: calls to that backend (sessions, announcement feed, third-party APIs) are removed.
+- Direct login with a pairing code or QR code (`SESSION=pair` / `qr`), no third-party session generator.
+- Automatic bot updates disabled (`AUTO_UPDATE=false`).
+- Docker deployment (`Dockerfile.fork`, `compose.yml`).
+- GitHub CI: plugin load test, dependency tracking (Dependabot), weekly sync with the upstream repository.
+
+### Unavailable features
+
+Features that went through the author's proprietary backend answer "feature unavailable": TikTok, Instagram, Facebook, Pinterest and Spotify downloaders, lyrics, music recognition, some TTS voices, `attp`, webp to mp4 conversion. The rest of the bot (groups, antispam, antidemote, scheduling, filters, warnings) does not depend on that module.
+
+## Security
+
+Use these tips to avoid getting your WhatsApp account stolen.
+- Never commit `.env` or `*.db` files.
+- `plugins/external-plugin.js` can install code from a URL: only use it for code you have reviewed.
+- and if you do some customisation of this bot, only install Baileys from the official `baileys` package (WhiskeySockets/Baileys repository), with the version pinned in `package.json`.
