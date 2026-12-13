@@ -1,0 +1,2 @@
+# keep our neutral stub when merging upstream (needs: git config merge.ours.driver true)
+core/private.js merge=ours
