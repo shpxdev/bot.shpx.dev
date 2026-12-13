@@ -5,3 +5,16 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+        exclude-patterns: ["baileys"]
+    ignore:
+      - dependency-name: "jimp"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "protobufjs"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "pm2"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "simple-git"
+        update-types: ["version-update:semver-major"]
