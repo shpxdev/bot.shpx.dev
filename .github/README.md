@@ -78,9 +78,11 @@ Set variables in `.env` or in the `environment` section. The full list of bot se
 
 Do not run the bot's `.update` command, for the same reason.
 
-> Modified, unofficial version of [Raganork-MD](https://github.com/souravkl11/raganork-md) by Sourav K, published under GPL-3.0 with the additional terms in the `NOTICE` file (see `LICENSE` and `NOTICE`).
 
-## Changes from the original
+
+Modified, unofficial version of [Raganork-MD](https://github.com/souravkl11/raganork-md) by Sourav K, published under GPL-3.0 with the additional terms in the `NOTICE` file (see `LICENSE` and `NOTICE`).
+
+### Changes from the original
 
 - `core/private.js` (an obfuscated proprietary module that called the author's private backend) replaced with a neutral module: calls to that backend (sessions, announcement feed, third-party APIs) are removed.
 - Direct login with a pairing code or QR code (`SESSION=pair` / `qr`), no third-party session generator.
@@ -88,7 +90,7 @@ Do not run the bot's `.update` command, for the same reason.
 - Docker deployment (`Dockerfile.fork`, `compose.yml`).
 - GitHub CI: plugin load test, dependency tracking (Dependabot), weekly sync with the upstream repository.
 
-### Unavailable features
+#### Unavailable features
 
 Features that went through the author's proprietary backend answer "feature unavailable": TikTok, Instagram, Facebook, Pinterest and Spotify downloaders, lyrics, music recognition, some TTS voices, `attp`, webp to mp4 conversion. The rest of the bot (groups, antispam, antidemote, scheduling, filters, warnings) does not depend on that module.
 
