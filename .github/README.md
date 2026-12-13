@@ -82,7 +82,7 @@ Do not run the bot's `.update` command, for the same reason.
 
 Modified, unofficial version of [Raganork-MD](https://github.com/souravkl11/raganork-md) by Sourav K, published under GPL-3.0 with the additional terms in the `NOTICE` file (see `LICENSE` and `NOTICE`).
 
-### Changes from the original
+#### Changes from the original
 
 - `core/private.js` (an obfuscated proprietary module that called the author's private backend) replaced with a neutral module: calls to that backend (sessions, announcement feed, third-party APIs) are removed.
 - Direct login with a pairing code or QR code (`SESSION=pair` / `qr`), no third-party session generator.
