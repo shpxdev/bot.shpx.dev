@@ -1,0 +1,47 @@
+name: deps-check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # scripts disabled on purpose: nothing from dependencies runs at install time
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile --ignore-scripts
+
+      - name: Build sqlite3 native module
+        run: npm rebuild sqlite3
+
+      - name: Load core modules and all plugins offline
+        run: node .ci/smoke-load.js
+
+      # core/baileys-patch.js edits two lines inside Baileys. With 7.2.0 those lines no longer
+      # exist (Baileys fixed the bugs itself), so this is a warning, not a failure.
+      # A change in this message between two versions deserves a look at the release notes.
+      - name: Baileys patch status
+        run: |
+          if node -e "process.exit(require('./core/baileys-patch').patchBaileys() ? 0 : 1)"; then
+            echo "baileys patch applied"
+          else
+            echo "::warning::core/baileys-patch.js did not apply on this Baileys version"
+          fi
+
+      # alerts when upstream starts calling new functions of its private backend
+      - name: List backend functions requested by the code
+        run: |
+          grep -rhoE "(priv|require\([^)]*private[^)]*\))\.[A-Za-z_]+" core plugins index.js main.js | sed -E 's/.*\.//' | sort -u | tee backend-calls.txt
+          if [ -f .ci/known-backend-calls.txt ]; then
+            diff <(sort -u .ci/known-backend-calls.txt) backend-calls.txt || (echo "::warning::backend function list changed"; true)
+          fi

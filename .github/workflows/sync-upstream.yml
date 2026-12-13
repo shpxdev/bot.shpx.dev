@@ -1,0 +1,45 @@
+name: sync-upstream
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Merge upstream into a review branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "sync-bot"
+          git config user.email "sync-bot@users.noreply.github.com"
+          # keep our stub for core/private.js (see .gitattributes)
+          git config merge.ours.driver true
+          git remote add upstream https://github.com/souravkl11/raganork-md.git
+          git fetch upstream
+          BRANCH="sync/upstream-$(date +%Y%m%d)"
+          git checkout -b "$BRANCH"
+          if ! git merge upstream/main --no-edit; then
+            echo "::error::merge conflict, resolve by hand"
+            git merge --abort
+            exit 1
+          fi
+          if git diff --quiet origin/main HEAD; then
+            echo "Nothing new upstream"
+            exit 0
+          fi
+          git push origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title "Sync upstream $(date +%Y-%m-%d)" \
+            --body "Automatic merge of upstream/main. Review the diff before merging: new network calls, new private backend functions, updater changes."
