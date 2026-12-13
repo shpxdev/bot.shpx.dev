@@ -1,0 +1,15 @@
+services:
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile.fork
+    container_name: bot-shpx
+    restart: unless-stopped
+    environment:
+      SESSION: ${SESSION:-pair}
+      PAIRING_NUMBER: ${PAIRING_NUMBER:?set PAIRING_NUMBER in .env}
+      AUTO_UPDATE: "false"
+      SQLITE_PATH: /data/bot.db
+      TZ: ${TZ:-Europe/Paris}
+    volumes:
+      - ${DATA_DIR:-./data}:/data

@@ -1,0 +1,10 @@
+node_modules
+.git
+.github
+.ci
+*.db
+*.db.bak-*
+.env
+config.env
+data
+temp

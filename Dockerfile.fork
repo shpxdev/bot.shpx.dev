@@ -1,0 +1,15 @@
+FROM node:24-alpine
+
+RUN apk add --no-cache ffmpeg libwebp-tools python3 make g++
+
+WORKDIR /app
+
+# dependencies first so the layer is cached until package.json / yarn.lock change
+COPY package.json yarn.lock ./
+RUN yarn install --frozen-lockfile --ignore-scripts && npm rebuild sqlite3
+
+COPY . .
+RUN mkdir -p temp
+
+ENV NODE_ENV=production
+CMD ["node", "--max-old-space-size=512", "index.js"]
