@@ -44,7 +44,7 @@
     "qrcode-terminal": "^0.12.0",
     "sequelize": "^6.37.8",
     "simple-git": "^3.36.0",
-    "sqlite3": "^5.1.7",
+    "sqlite3": "^6.0.1",
     "youtube-sr": "^4.3.12",
     "youtubei.js": "^18.3.0"
   },
