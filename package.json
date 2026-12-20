@@ -22,7 +22,7 @@
     "acrcloud": "^1.4.0",
     "audio-decode": "^2.2.3",
     "axios": "^1.22.0",
-    "baileys": "7.2.0",
+    "baileys": "7.2.3",
     "bgutils-js": "^4.0.3",
     "browser-id3-writer": "^6.4.0",
     "cheerio": "^1.2.0",
