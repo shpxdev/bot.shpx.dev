@@ -15,7 +15,7 @@ You use this software entirely at your own risk. The maintainers and contributor
 Requirements: Docker and the Compose plugin.
 
 ```bash
-git clone https://github.com/SHPXd/bot.shpx.dev.git /opt/bot
+git clone https://github.com/shpxdev/bot.shpx.dev.git /opt/bot
 cd /opt/bot
 cp .env.example .env
 nano .env                      # number, DATA_DIR
