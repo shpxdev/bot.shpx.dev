@@ -5,6 +5,8 @@ services:
       dockerfile: Dockerfile.fork
     container_name: bot-shpx
     restart: unless-stopped
+    env_file:
+      - .env
     environment:
       SESSION: ${SESSION:-pair}
       PAIRING_NUMBER: ${PAIRING_NUMBER:?set PAIRING_NUMBER in .env}
