@@ -79,6 +79,7 @@ const entries = {
   ANTI_DELETE: { type: "string", default: false, env: legacyBool },
   SUDO: { type: "string", default: "" },
   LANGUAGE: { type: "string", default: "english", scope: "global", restart: true },
+  TZ: { type: "string", default: "", scope: "global" },
   AUTO_UPDATE: { type: "bool", default: true, scope: "global" },
   SUPPORT_GROUP: { type: "string", default: "https://t.me/raganork_in" },
   MAX_RECONNECT_ATTEMPTS: { type: "int", default: 10, scope: "global" },
@@ -89,6 +90,7 @@ const entries = {
   DATABASE_URL: { type: "string", scope: "global", external: true },
   SESSION: { type: "string", scope: "global", external: true },
   LOG_LEVEL: { type: "string", default: "warn", scope: "global", external: true },
+  HTTP_KEY: { type: "string", default: "", scope: "global" },
   RENDER_API_KEY: { type: "string", default: "", scope: "global", external: true },
 };
 
