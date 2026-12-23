@@ -98,5 +98,6 @@ Features that went through the author's proprietary backend answer "feature unav
 
 Use these tips to avoid getting your WhatsApp account stolen.
 - Never commit `.env` or `*.db` files.
+- Set `DISABLE_EVAL=true` in `.env` to disable execution of messages prefixed with `>`.
 - `plugins/external-plugin.js` can install code from a URL: only use it for code you have reviewed.
 - and if you do some customisation of this bot, only install Baileys from the official `baileys` package (WhiskeySockets/Baileys repository), with the version pinned in `package.json`.
