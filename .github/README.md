@@ -1,4 +1,4 @@
-# [bot.shpx.dev](bot.shpx.dev)
+# [bot.shpx.dev](https://bot.shpx.dev)
 
 Self-hosted WhatsApp bot really open source. Powered by [baileys](https://github.com/WhiskeySockets/Baileys).
 
