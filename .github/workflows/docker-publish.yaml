@@ -52,7 +52,7 @@ jobs:
       # and add a docker/setup-qemu-action@v3 step before buildx; the ARM build is slow.
       - name: Build and push
         id: build
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: Dockerfile.fork
