@@ -2,14 +2,6 @@
 
 Self-hosted WhatsApp bot really open source. Powered by [baileys](https://github.com/WhiskeySockets/Baileys).
 
-## Disclaimer
-
-This project is provided "as is", without warranty of any kind (see the GPL-3.0 `LICENSE`, sections 15 and 16). It is not affiliated with, endorsed by or connected to WhatsApp or Meta Platforms, Inc.
-
-It relies on an unofficial client (Baileys) that implements the WhatsApp Web protocol without WhatsApp's approval. Using unofficial clients goes against WhatsApp's Terms of Service. **Your WhatsApp account can be restricted or permanently banned, with no warning, even with moderate use.** This risk is known and accepted by anyone running this bot, and it is higher with high-volume sending, messages to people who do not know you, and repeated automated group actions.
-
-You use this software entirely at your own risk. The maintainers and contributors are not responsible for banned or restricted accounts, lost chats, contacts or data, or any other damage resulting from its use. Use a secondary number you can afford to lose, and do not use the bot for spam, unsolicited bulk messages or scraping. You are also responsible for complying with the laws that apply to you, including the privacy of the people you message and moderate.
-
 ## Deployment (server with Docker)
 
 Requirements: Docker and the Compose plugin.
@@ -93,6 +85,14 @@ Modified, unofficial version of [Raganork-MD](https://github.com/souravkl11/raga
 #### Unavailable features
 
 Features that went through the author's proprietary backend answer "feature unavailable": TikTok, Instagram, Facebook, Pinterest and Spotify downloaders, lyrics, music recognition, some TTS voices, `attp`, webp to mp4 conversion. The rest of the bot (groups, antispam, antidemote, scheduling, filters, warnings) does not depend on that module.
+
+> [!WARNING]
+> This project is provided "as is", without warranty of any kind (see the GPL-3.0 `LICENSE`, sections 15 and 16). It is not affiliated with, endorsed by or connected to WhatsApp or Meta Platforms, Inc.
+>
+> It relies on an unofficial client (Baileys) that implements the WhatsApp Web protocol without WhatsApp's approval. Using unofficial clients goes against WhatsApp's Terms of Service. **Your WhatsApp account can be restricted or permanently banned, with no warning, even with moderate use.** This risk is known and accepted by anyone running this bot, and it is higher with high-volume sending, messages to people who do not know you, and repeated automated group actions.
+>
+> You use this software entirely at your own risk. The maintainers and contributors are not responsible for banned or restricted accounts, lost chats, contacts or data, or any other damage resulting from its use. Use a secondary number you can afford to lose, and do not use the bot for spam, unsolicited bulk messages or scraping. You are also responsible for complying with the laws that apply to you, including the privacy of the people you message and moderate.
+
 
 ## Security
 
