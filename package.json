@@ -20,7 +20,7 @@
   "dependencies": {
     "@vitalets/google-translate-api": "^9.2.1",
     "acrcloud": "^1.4.0",
-    "audio-decode": "^2.2.3",
+    "audio-decode": "^3.12.0",
     "axios": "^1.23.0",
     "baileys": "7.2.4",
     "bgutils-js": "^4.0.3",

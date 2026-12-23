@@ -2,6 +2,181 @@
 # yarn lockfile v1
 
 
+"@audio/decode-aac@^1.5.0", "@audio/decode-aac@^1.6.0":
+  version "1.6.0"
+  resolved "https://registry.yarnpkg.com/@audio/decode-aac/-/decode-aac-1.6.0.tgz#ae9c7b1a97a20a27d52f082966c5c7788e833892"
+  integrity sha512-4EdPNlHkFstqlfZhMC1pER+SKKldh1ZubD2VaxLAxSPH8fLA6upwVCVyMnqZ41PD6XTBrvf87aRZ0aPQTb4eiw==
+
+"@audio/decode-ac3@^1.0.0":
+  version "1.0.0"
+  resolved "https://registry.yarnpkg.com/@audio/decode-ac3/-/decode-ac3-1.0.0.tgz#ce228c8e438bc453e2ceb4439047830eb45c705d"
+  integrity sha512-GR2PLqxxrybNRwdA3/ZazB4ZWz7yQNihYtjuigGfEpSqKt95FnUgjIVfE7aJmznvxa6voq8Mou6NvSoTqH104g==
+
+"@audio/decode-aiff@^1.3.0":
+  version "1.3.1"
+  resolved "https://registry.yarnpkg.com/@audio/decode-aiff/-/decode-aiff-1.3.1.tgz#0c756d85fd2544e1252223b616b90bf01e9e4076"
+  integrity sha512-XZi6H/OA2haery/YPnMzjEG9YvJ1oG0Ls8/Vj9RyQzEzfi3faHK7buou4JreFglR4sLUvdGAjxhD7L3APfmT6Q==
+
+"@audio/decode-amr@^1.3.0":
+  version "1.3.1"
+  resolved "https://registry.yarnpkg.com/@audio/decode-amr/-/decode-amr-1.3.1.tgz#8e33ca927e9344fbcdee7b62be480ad223c1c83d"
+  integrity sha512-rYwY8HpmAwptaQDeNAoccbzbcYteHmL4s+KWVW8Y+NgJugQFhApsFeqs0ljVmuI2TvOmZRivMJwvg6++MdsUaA==
+
+"@audio/decode-avi@^1.1.0":
+  version "1.1.0"
+  resolved "https://registry.yarnpkg.com/@audio/decode-avi/-/decode-avi-1.1.0.tgz#f456f11f124f5b3c842288e00b255e496b2c8cfc"
+  integrity sha512-/EczjSR5RG1ZfRZ3aJy1XD82/g54wfqpq+CCo3tooiEvumGpAhUSmAMnQtdJrmE1cY+iximJYwpvjQhJKNDmdg==
+  dependencies:
+    "@audio/decode-aac" "^1.5.0"
+    "@audio/decode-ac3" "^1.0.0"
+    "@audio/decode-dts" "^1.0.0"
+    "@audio/decode-mp3" "^1.3.0"
+
+"@audio/decode-caf@^1.4.0":
+  version "1.4.2"
+  resolved "https://registry.yarnpkg.com/@audio/decode-caf/-/decode-caf-1.4.2.tgz#3fc270ee47e610d93a967ef2b4f33914280d19e9"
+  integrity sha512-y0EE54inb503DelpguEr7Lb54qqrfzZHI0TuTfaDZqQT7KeiX8oL/Hp9QHpvGtlggxq7CvnmFy0KFESB8BMF9w==
+
+"@audio/decode-dsd@^1.0.0":
+  version "1.0.0"
+  resolved "https://registry.yarnpkg.com/@audio/decode-dsd/-/decode-dsd-1.0.0.tgz#563a2fee84014a84933fdf28ce05f4e207cc325a"
+  integrity sha512-CRO0jS1M7DAeePn8cSDxw41xHDRLe79bZkOGYdCvZkjpdkrMHXR2eVJ6YIge3NX21wM+RLrJuMCmoHVikQcgnA==
+  dependencies:
+    "@audio/decode-mp3" "^1.3.0"
+
+"@audio/decode-dts@^1.0.0":
+  version "1.0.0"
+  resolved "https://registry.yarnpkg.com/@audio/decode-dts/-/decode-dts-1.0.0.tgz#e59cbce424c69e57cb47a529ce67ad871141a016"
+  integrity sha512-WApeOndo8C+3IzncPFg7vwRm9/ZbWjCzB93mx86en/+4/IWpUVz0W/wRINzg5gKGQa23xz5ZwGMGNC0X7i8nJw==
+
+"@audio/decode-eac3@^1.0.0":
+  version "1.0.0"
+  resolved "https://registry.yarnpkg.com/@audio/decode-eac3/-/decode-eac3-1.0.0.tgz#40021ea8c8b12fdec2793634ec125946af1381da"
+  integrity sha512-2UFpJUhI6MBouhP7Dztby5xfTem38Ql1QYxDnqqJAINI65O6xjqGqlxQgpWIwH/oZ2imaRislsTu0X0IrPe3+A==
+
+"@audio/decode-flac@^1.3.0", "@audio/decode-flac@^1.3.5":
+  version "1.3.5"
+  resolved "https://registry.yarnpkg.com/@audio/decode-flac/-/decode-flac-1.3.5.tgz#4a4413742edbb215acb95ac3e31f882eb1a0be0d"
+  integrity sha512-ZaPeaprVjBpFfTFRjrfzWpxj5MBVJZR0j90g7aCfDTb82KFEdsVaf5cMrrVCKKrnSu0b2VBqXnEm6JZY1poTpA==
+  dependencies:
+    "@wasm-audio-decoders/flac" "~0.2.10"
+    codec-parser "~2.5.0"
+
+"@audio/decode-mod@^1.0.0":
+  version "1.0.0"
+  resolved "https://registry.yarnpkg.com/@audio/decode-mod/-/decode-mod-1.0.0.tgz#80b9f314f70b66c77e16e7bc3ea5ca96975bdc14"
+  integrity sha512-tqLhIFdVgokthJjE6UIwFG/LERqBqpp6iYD5wfRFl5g7AppRJMYNHVOQL8SBEfz79lZdmlmOii+KXGvbym2TNg==
+
+"@audio/decode-mp3@^1.3.0":
+  version "1.3.1"
+  resolved "https://registry.yarnpkg.com/@audio/decode-mp3/-/decode-mp3-1.3.1.tgz#ffac6a785f2d024de1452019f1e92f4d786d8bb1"
+  integrity sha512-GhGm6C2hwngU+t5uEpUc94jZGCrCIXrgfneDURfK9/2tgFAWHVeckFNsSRmL4+Vd7u32uv8wQamjTnBSlrkVGA==
+  dependencies:
+    mpg123-decoder "^1.0.3"
+
+"@audio/decode-mp4@^1.2.0":
+  version "1.3.1"
+  resolved "https://registry.yarnpkg.com/@audio/decode-mp4/-/decode-mp4-1.3.1.tgz#1eeaca9913f66155524cd2e9c97039b6b66df2f1"
+  integrity sha512-t0EhxlrR7WFzk40SGjgXpi+Y8xUzkGKouw4wwsfii0S2iKvMbZwA5NAx2ZcZbWRzl4zWwzitll6XTek54RHT5A==
+  dependencies:
+    "@audio/decode-aac" "^1.6.0"
+    "@audio/decode-ac3" "^1.0.0"
+    "@audio/decode-amr" "^1.3.0"
+    "@audio/decode-dts" "^1.0.0"
+    "@audio/decode-eac3" "^1.0.0"
+    "@audio/decode-flac" "^1.3.0"
+    "@audio/decode-mp3" "^1.3.0"
+    "@audio/decode-opus" "^1.3.3"
+
+"@audio/decode-mpc@^1.0.0":
+  version "1.0.0"
+  resolved "https://registry.yarnpkg.com/@audio/decode-mpc/-/decode-mpc-1.0.0.tgz#6d95853e1d20c1ddcbdaacca769864a8617e37ac"
+  integrity sha512-oRHDBSHNW8sDjz0QvqlF6gHRh4Gz0zgwqLxc0MBE9hLOBlwshiJ4LuA7XKasRxF3V/zPgYTLOQHhUaWwor7e4w==
+
+"@audio/decode-opus@^1.3.0", "@audio/decode-opus@^1.3.2", "@audio/decode-opus@^1.3.3":
+  version "1.3.3"
+  resolved "https://registry.yarnpkg.com/@audio/decode-opus/-/decode-opus-1.3.3.tgz#a6feadaa92f4ffaeea2706269ed1b69e5f12134b"
+  integrity sha512-/iykUcA9cgdqqj9pLwPjBkJ4z+WlpLIyWA4xGzvTBkHb1uWpMxYX5yoG+slw8HhmBmrBP2LxKqw6i779g4acVA==
+  dependencies:
+    codec-parser "~2.5.0"
+
+"@audio/decode-qoa@^1.3.0":
+  version "1.3.0"
+  resolved "https://registry.yarnpkg.com/@audio/decode-qoa/-/decode-qoa-1.3.0.tgz#7f1f1aa0dd60dbf846605ec2fa58b3d6216519c5"
+  integrity sha512-bg1VRc7NwKKDtfqj8/y+RiQnBfz0LLpqdhNJkb6cwYFNzndv/+rl5AmLwCtIf4VnAASeCz4Jw1bE8Af5JB3b3Q==
+  dependencies:
+    qoa-format "^1.0.1"
+
+"@audio/decode-tta@^1.0.0":
+  version "1.0.0"
+  resolved "https://registry.yarnpkg.com/@audio/decode-tta/-/decode-tta-1.0.0.tgz#39cc08ee6f6c52ca40279160f3ee09675c114555"
+  integrity sha512-aTEoPkZmh1BUJ7ewqKhPT3Sk3OSKzoaUxDFp4AJSQLQDE+Bapc3MRTldoxp8VHu2YZSuiJgcfDutz96uGQV41w==
+
+"@audio/decode-vorbis@^1.3.0", "@audio/decode-vorbis@^1.3.3":
+  version "1.3.4"
+  resolved "https://registry.yarnpkg.com/@audio/decode-vorbis/-/decode-vorbis-1.3.4.tgz#40f63be93e2151a94b7fa8af513aaba433db0ad7"
+  integrity sha512-0bgH1zgLlpgjdHj9NWdiYkMeLyCz5w1UEuvg2qiwJFXbwYSvRhOcmeT82CQUlb8RZSblS3AWpDJzLnAmQJ2cgg==
+  dependencies:
+    "@wasm-audio-decoders/ogg-vorbis" "~0.1.20"
+    codec-parser "~2.5.0"
+
+"@audio/decode-wav@^1.5.0":
+  version "1.5.1"
+  resolved "https://registry.yarnpkg.com/@audio/decode-wav/-/decode-wav-1.5.1.tgz#047b8ff8097b60a775fb06000f4c7d915c9fb132"
+  integrity sha512-/Hq4kblCuKdMceUDVfu+tcNDTWDvzr6Lr2enBXjEnQpyVXcPpEFIDUVU30OXDqyRy+YySIFNfBxFsC/kF3MBGw==
+
+"@audio/decode-wavpack@^1.0.0":
+  version "1.0.0"
+  resolved "https://registry.yarnpkg.com/@audio/decode-wavpack/-/decode-wavpack-1.0.0.tgz#1421b65e77c1efe348d7838b087402db87c7300d"
+  integrity sha512-yUY2fCABNluzRipAmxGO/FL6MGwx3fZm5RynWtYn2mhBtoqWxa/UycEYLOuZiwgrc8E9u203OeAvBD4E4rlDEw==
+
+"@audio/decode-webm@^1.6.1":
+  version "1.6.1"
+  resolved "https://registry.yarnpkg.com/@audio/decode-webm/-/decode-webm-1.6.1.tgz#158d21efac85fe40ae9a41a6fc8c5b0f5188a304"
+  integrity sha512-Te5A7MOUKV2Eb0y3iIFQMhg0dT8IC2I/8Hwc8BZlsHjU9Ka1qoH+LpWiFPrImOCvRcMDr6hd3qilkvBy3PJRDw==
+  dependencies:
+    "@audio/decode-aac" "^1.5.0"
+    "@audio/decode-ac3" "^1.0.0"
+    "@audio/decode-dts" "^1.0.0"
+    "@audio/decode-eac3" "^1.0.0"
+    "@audio/decode-flac" "^1.3.0"
+    "@audio/decode-mp3" "^1.3.0"
+    "@audio/decode-opus" "^1.3.0"
+    "@audio/decode-vorbis" "^1.3.0"
+
+"@audio/decode-wma@^1.3.0":
+  version "1.4.0"
+  resolved "https://registry.yarnpkg.com/@audio/decode-wma/-/decode-wma-1.4.0.tgz#7abcd6a71e4e9c68952e7f9d4792793ca50bdf95"
+  integrity sha512-jRkArGnTKmPczd0WZiOnzm5cBYsJ5n4jg2LyXlpToZoEbudVRlzvIinnZ8bI+FihSMJiLzJNDbQhz2KP5KO4QA==
+
+"@audio/decode@^3.11.1":
+  version "3.16.2"
+  resolved "https://registry.yarnpkg.com/@audio/decode/-/decode-3.16.2.tgz#6ed4dcf6a4cf492b7f81c18cdddff67b4b072d29"
+  integrity sha512-meR9Y2I0TMbbA6yccSstZVTF6Bdi2aMsVcGmjY2GFvBpfla2eSf4iEMJ/sa4RX+eL8e4AVucgT5m05icBnDC8Q==
+  dependencies:
+    "@audio/decode-aac" "^1.5.0"
+    "@audio/decode-ac3" "^1.0.0"
+    "@audio/decode-aiff" "^1.3.0"
+    "@audio/decode-amr" "^1.3.0"
+    "@audio/decode-avi" "^1.1.0"
+    "@audio/decode-caf" "^1.4.0"
+    "@audio/decode-dsd" "^1.0.0"
+    "@audio/decode-dts" "^1.0.0"
+    "@audio/decode-flac" "^1.3.5"
+    "@audio/decode-mod" "^1.0.0"
+    "@audio/decode-mp3" "^1.3.0"
+    "@audio/decode-mp4" "^1.2.0"
+    "@audio/decode-mpc" "^1.0.0"
+    "@audio/decode-opus" "^1.3.2"
+    "@audio/decode-qoa" "^1.3.0"
+    "@audio/decode-tta" "^1.0.0"
+    "@audio/decode-vorbis" "^1.3.3"
+    "@audio/decode-wav" "^1.5.0"
+    "@audio/decode-wavpack" "^1.0.0"
+    "@audio/decode-webm" "^1.6.1"
+    "@audio/decode-wma" "^1.3.0"
+    audio-type "^2.8.0"
+
 "@borewit/text-codec@^0.2.3":
   version "0.2.3"
   resolved "https://registry.yarnpkg.com/@borewit/text-codec/-/text-codec-0.2.3.tgz#f5675fe4eae610670bbb635c6b75c6a4dd41ed73"
@@ -492,28 +667,21 @@
     "@eshaz/web-worker" "1.2.2"
     simple-yenc "^1.0.4"
 
-"@wasm-audio-decoders/flac@^0.2.4":
-  version "0.2.8"
-  resolved "https://registry.yarnpkg.com/@wasm-audio-decoders/flac/-/flac-0.2.8.tgz#fe8ac627d6132437a15467d3840d128b7466b3bf"
-  integrity sha512-CxvylHiUmtCrf0hUSzYQlD9RtoY/LsPuKR8M6ZjtQrXHzSLir0whWjPs1yb+hDZdK8R1NbESHcz2ZV88eMcKUg==
+"@wasm-audio-decoders/flac@~0.2.10":
+  version "0.2.12"
+  resolved "https://registry.yarnpkg.com/@wasm-audio-decoders/flac/-/flac-0.2.12.tgz#35887840bdaaab7b1d375a80525373717bda7383"
+  integrity sha512-+gw/ZF6aNPh56fOI0hge+X4AasF+svL8xNI5FOObJmpLkCxM+ZJBz/zxjSp8HjS+M/liphIyFiH4nBWMYbZxqA==
   dependencies:
     "@wasm-audio-decoders/common" "9.0.7"
     codec-parser "2.5.0"
 
-"@wasm-audio-decoders/ogg-vorbis@^0.1.15":
-  version "0.1.18"
-  resolved "https://registry.yarnpkg.com/@wasm-audio-decoders/ogg-vorbis/-/ogg-vorbis-0.1.18.tgz#c380cf1025f5b45b123d84f389215a6f9ca8c187"
-  integrity sha512-kEg6b5vW4wAXfGAqe5wzvSuAs2FEhPY/rniYF/Gx3rgxQcPiRI86SBAyIRWFJ7O4CY/JJHX57B1OCDueMlBSLQ==
+"@wasm-audio-decoders/ogg-vorbis@~0.1.20":
+  version "0.1.20"
+  resolved "https://registry.yarnpkg.com/@wasm-audio-decoders/ogg-vorbis/-/ogg-vorbis-0.1.20.tgz#14c684f2a844c51b9c56f846f07f09ffd7e069f5"
+  integrity sha512-zaQPasU5usRjUDXtXOHYED5tfkR4QMXd+EH3Nrz1+4+M5pCsdD+s9YxJqb0oqnTyRu/KUujOmu5Z/m/NT47vwg==
   dependencies:
     "@wasm-audio-decoders/common" "9.0.7"
     codec-parser "2.5.0"
-
-"@wasm-audio-decoders/opus-ml@0.0.1":
-  version "0.0.1"
-  resolved "https://registry.yarnpkg.com/@wasm-audio-decoders/opus-ml/-/opus-ml-0.0.1.tgz#5966904b1d0428de8ee9ef144ef2182dc1ad145b"
-  integrity sha512-FALuUCz10HS2h8KB4L7wmfXncOuBDFvlKRk6Ga2rw8sr/zNIpwCjhhomxH4JKPhVLOnBjZfrPa8aTFIQq74vzQ==
-  dependencies:
-    "@wasm-audio-decoders/common" "9.0.7"
 
 abbrev@^4.0.0:
   version "4.0.0"
@@ -619,29 +787,17 @@ atomic-sleep@^1.0.0:
   resolved "https://registry.yarnpkg.com/atomic-sleep/-/atomic-sleep-1.0.0.tgz#eb85b77a601fc932cfe432c5acd364a9e2c9075b"
   integrity sha512-kNOjDqAh7px0XWNI+4QbzoiR/nTkHAWNud2uvnJquD1/x5a7EQZMJT0AczqK0Qn67oY/TTQ1LbUKajZpp3I9tQ==
 
-audio-buffer@^5.0.0:
-  version "5.0.0"
-  resolved "https://registry.yarnpkg.com/audio-buffer/-/audio-buffer-5.0.0.tgz#92129984ebdbb8ad1c4ec6fd81525a0e0a29e99e"
-  integrity sha512-gsDyj1wwUp8u7NBB+eW6yhLb9ICf+0eBmDX8NGaAS00w8/fLqFdxUlL5Ge/U8kB64DlQhdonxYC59dXy1J7H/w==
-
-audio-decode@^2.2.3:
-  version "2.2.3"
-  resolved "https://registry.yarnpkg.com/audio-decode/-/audio-decode-2.2.3.tgz#147ae56fe3e758f0f63ea9a124af42bdee6fd6dc"
-  integrity sha512-Z0lHvMayR/Pad9+O9ddzaBJE0DrhZkQlStrC1RwcAHF3AhQAsdwKHeLGK8fYKyp2DDU6xHxzGb4CLMui12yVrg==
+audio-decode@^3.12.0:
+  version "3.12.0"
+  resolved "https://registry.yarnpkg.com/audio-decode/-/audio-decode-3.12.0.tgz#7befd110e7f84808cbbed6dfeed83269111f614b"
+  integrity sha512-IUI5OJ82TGAwdE+WcE2guYUlvZV8vVuU4f9UMW6L6X3zc9JOt8f4/VJzSgEnzs39cxZnwl06iPZNIs3y898XKQ==
   dependencies:
-    "@wasm-audio-decoders/flac" "^0.2.4"
-    "@wasm-audio-decoders/ogg-vorbis" "^0.1.15"
-    audio-buffer "^5.0.0"
-    audio-type "^2.2.1"
-    mpg123-decoder "^1.0.0"
-    node-wav "^0.0.2"
-    ogg-opus-decoder "^1.6.12"
-    qoa-format "^1.0.1"
+    "@audio/decode" "^3.11.1"
 
-audio-type@^2.2.1:
-  version "2.2.1"
-  resolved "https://registry.yarnpkg.com/audio-type/-/audio-type-2.2.1.tgz#5ceae0b0b3cf3b1e117edabb9e5332eaf3bd4f25"
-  integrity sha512-En9AY6EG1qYqEy5L/quryzbA4akBpJrnBZNxeKTqGHC2xT9Qc4aZ8b7CcbOMFTTc/MGdoNyp+SN4zInZNKxMYA==
+audio-type@^2.8.0:
+  version "2.8.0"
+  resolved "https://registry.yarnpkg.com/audio-type/-/audio-type-2.8.0.tgz#c23dafb98b8721db30db27179474ae6786066683"
+  integrity sha512-11GuSvJedvhjc7/6JaCHVndKcapelof4jicOTcM6Sn6j+YyZBnd4+7YnQBEJgwAzJ5Ts4yIv8Vfdt8P7/XaNeQ==
 
 available-typed-arrays@^1.0.7:
   version "1.0.7"
@@ -870,7 +1026,7 @@ clone@2.x, clone@^2.1.2:
   resolved "https://registry.yarnpkg.com/clone/-/clone-2.1.2.tgz#1b7f4b9f591f1e8f83670401600345a02887435f"
   integrity sha512-3Pe/CF1Nn94hyhIYpjtiLhdCoEoz0DqQ+988E9gmeEdQZlojxnOb74wctFyuwWQHzqyf9X7C7MG8juUpqBJT8w==
 
-codec-parser@2.5.0:
+codec-parser@2.5.0, codec-parser@~2.5.0:
   version "2.5.0"
   resolved "https://registry.yarnpkg.com/codec-parser/-/codec-parser-2.5.0.tgz#213f224dcf029854682a532a41d2d433ddda4d3e"
   integrity sha512-Ru9t80fV8B0ZiixQl8xhMTLru+dzuis/KQld32/x5T/+3LwZb0/YvQdSKytX9JqCnRdiupvAvyYJINKrXieziQ==
@@ -1892,10 +2048,10 @@ moment@^2.29.4:
   resolved "https://registry.yarnpkg.com/moment/-/moment-2.31.0.tgz#6e19184e8005a9dfc61c9351263d4d6ea2ace7aa"
   integrity sha512-0acOTfMiWOheYS4eoWb80yYMb/JLvVv9SHbs2PehaDzfUG0Bw855SKyk0IKTnPGa5+U2bmi3W68l1+sGLX/pvw==
 
-mpg123-decoder@^1.0.0:
-  version "1.0.2"
-  resolved "https://registry.yarnpkg.com/mpg123-decoder/-/mpg123-decoder-1.0.2.tgz#4f6879ea46c2af489834f1c799e1a34cb42b0c3e"
-  integrity sha512-cw0Laz57gumQsfCqnNeGtgq64EcyrK/z4qx+kq4iba7iSSXfI7uO3jiHjdHxNp4PB2v08VZYZ2Fr68VM1JkaPQ==
+mpg123-decoder@^1.0.3:
+  version "1.0.3"
+  resolved "https://registry.yarnpkg.com/mpg123-decoder/-/mpg123-decoder-1.0.3.tgz#35ba32103053ba0f2005f81a808d268212c05f99"
+  integrity sha512-+fjxnWigodWJm3+4pndi+KUg9TBojgn31DPk85zEsim7C6s0X5Ztc/hQYdytXkwuGXH+aB0/aEkG40Emukv6oQ==
   dependencies:
     "@wasm-audio-decoders/common" "9.0.7"
 
@@ -1956,11 +2112,6 @@ node-gyp@12.x:
     undici "^6.25.0"
     which "^6.0.0"
 
-node-wav@^0.0.2:
-  version "0.0.2"
-  resolved "https://registry.yarnpkg.com/node-wav/-/node-wav-0.0.2.tgz#89cb63cf8cd66ec8ab455f5ba4864e5fcb4605e8"
-  integrity sha512-M6Rm/bbG6De/gKGxOpeOobx/dnGuP0dz40adqx38boqHhlWssBJZgLCPBNtb9NkrmnKYiV04xELq+R6PFOnoLA==
-
 node-webpmux@^3.2.1:
   version "3.2.1"
   resolved "https://registry.yarnpkg.com/node-webpmux/-/node-webpmux-3.2.1.tgz#d5a55fbb172baef186811f1aabd4c50498b779d7"
@@ -2015,16 +2166,6 @@ object.assign@^4.1.4:
     has-symbols "^1.1.0"
     object-keys "^1.1.1"
 
-ogg-opus-decoder@^1.6.12:
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/ogg-opus-decoder/-/ogg-opus-decoder-1.7.0.tgz#bf4db9918c6a003382ed2aedbbf1e1dd4e2ca7a4"
-  integrity sha512-/lrj4+ZGjxZCCNiDSlNEckLrCL+UU9N9XtqES7sXq/Lm6PMi8Pwn/D6TTsbvG45krt21ohAh2FqdEsMuI7ZN4w==
-  dependencies:
-    "@wasm-audio-decoders/common" "9.0.7"
-    "@wasm-audio-decoders/opus-ml" "0.0.1"
-    codec-parser "2.5.0"
-    opus-decoder "0.7.10"
-
 omggif@^1.0.10, omggif@^1.0.9:
   version "1.0.10"
   resolved "https://registry.yarnpkg.com/omggif/-/omggif-1.0.10.tgz#ddaaf90d4a42f532e9e7cb3a95ecdd47f17c7b19"
@@ -2041,13 +2182,6 @@ once@^1.3.1, once@^1.4.0:
   integrity sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==
   dependencies:
     wrappy "1"
-
-opus-decoder@0.7.10:
-  version "0.7.10"
-  resolved "https://registry.yarnpkg.com/opus-decoder/-/opus-decoder-0.7.10.tgz#a075cb4e6f0d4692fd918615321de6147a5c022e"
-  integrity sha512-qUZdyAK+kKy/wUSd/oZ0ULE9U/yskp332n2oBvSP/Jz/wHsHiVRg33f/tRUR8TRiw+ka7AQUclxcr5TbUJo+VA==
-  dependencies:
-    "@wasm-audio-decoders/common" "9.0.7"
 
 pako@^0.2.5:
   version "0.2.9"
