@@ -9,6 +9,7 @@ const os = require("os");
 const { Readable } = require("stream");
 const { pipeline } = require("stream/promises");
 const ffmpeg = require("fluent-ffmpeg");
+const branding = require("./branding");
 
 const FFMPEG_CONCURRENCY = Math.max(1, parseInt(process.env.FFMPEG_CONCURRENCY || "2", 10) || 2);
 const FFMPEG_TIMEOUT_S = Math.max(30, parseInt(process.env.FFMPEG_TIMEOUT || "600", 10) || 600);
@@ -198,7 +199,7 @@ async function pingHostname(url) {
   try {
     const response = await fetch(url, {
       signal: AbortSignal.timeout(8000),
-      headers: { "User-Agent": "Raganork-KickBot/1.0" },
+      headers: { "User-Agent": `${branding.name}-KickBot/1.0` },
     });
     if (response.ok) {
       return true;

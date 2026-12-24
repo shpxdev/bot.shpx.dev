@@ -54,6 +54,7 @@ const getFileType = async (buffer) => {
 };
 const { getString } = require("./utils/lang");
 const Lang = getString("converters");
+const branding = require("../core/branding");
 
 const unlinkAll = (files) =>
   Promise.all(files.map((f) => fs.promises.unlink(f).catch(() => {})));
@@ -65,8 +66,8 @@ const stickerExif = (message) => {
     packname: forced ? pack || "" : config.BOT_INFO.split(";")[0] || config.BOT_NAME,
     author: forced ? author || "" : message.senderName || "",
     categories: emoji || "😂",
-    android: "https://github.com/souravkl11/Raganork-md/",
-    ios: "https://github.com/souravkl11/Raganork-md/",
+    android: branding.stickerAndroidUrl,
+    ios: branding.stickerIosUrl,
   };
 };
 

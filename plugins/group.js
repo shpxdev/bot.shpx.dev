@@ -15,6 +15,7 @@ const {
   kickMember,
 } = require("./utils");
 const config = require("../config");
+const branding = require("../core/branding");
 const { Module } = require("../main");
 const { getFullMessage, fetchRecentChats } = require("../core/store");
 const { helpPrefix } = require("../core/plugins/registry");
@@ -1067,7 +1068,7 @@ Module(
       if (!allowed) return;
       return await message.sendReply(
         Lang.GSTATUS_HELP.format(
-          `[⚡ ${(config.BOT_INFO || "").split(";")[0] || "Raganork"}]`,
+          `[⚡ ${(config.BOT_INFO || "").split(";")[0] || branding.name}]`,
           Object.keys(STATUS_COLORS).join(", "),
           Object.keys(STATUS_FONTS).join(", ")
         ).replaceAll("{p}", helpPrefix())

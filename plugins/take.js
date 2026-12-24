@@ -20,6 +20,7 @@ const { findStickerAudio: stickerAudioOf, sendStickerAudio } = require("../core/
 const { Module } = require("../main");
 const { helpPrefix } = require("../core/plugins/registry");
 const { getString } = require("./utils/lang");
+const branding = require("../core/branding");
 const Lang = getString("take");
 let config = require("../config");
 let fs = require("fs");
@@ -54,15 +55,15 @@ Module(
             author: input.includes(";") ? input.split(";")[1] : "",
             packname: input.includes(";") ? input.split(";")[0] : input,
             categories: config.STICKER_DATA.split(";")[2] || "😂",
-            android: "https://github.com/souravkl11/raganork-md/",
-            ios: "https://github.com/souravkl11/raganork-md/",
+            android: branding.stickerAndroidUrl,
+            ios: branding.stickerIosUrl,
           }
         : {
             author: config.STICKER_DATA.split(";")[1] || "",
             packname: config.STICKER_DATA.split(";")[0] || "",
             categories: config.STICKER_DATA.split(";")[2] || "😂",
-            android: "https://github.com/souravkl11/raganork-md/",
-            ios: "https://github.com/souravkl11/raganork-md/",
+            android: branding.stickerAndroidUrl,
+            ios: branding.stickerIosUrl,
           };
       const file = await reply.download();
       let out;
@@ -117,7 +118,7 @@ Module(
         file,
         spl[0],
         spl[1] ? spl[1] : config.AUDIO_DATA.split(";")[1],
-        "Raganork Engine",
+        `${branding.name} Engine`,
         image,
       );
     } finally {

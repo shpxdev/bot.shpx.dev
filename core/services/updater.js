@@ -9,12 +9,12 @@ const axios = require("axios");
 const simpleGit = require("simple-git");
 const { spawn } = require("child_process");
 const config = require("../../config");
+const branding = require("../branding");
 const renderDeploy = require("./render-api");
 const localPackageJson = require("../../package.json");
 
-const REPO_URL = "https://github.com/souravkl11/raganork-md.git";
-const REMOTE_PACKAGE_URL =
-  "https://raw.githubusercontent.com/souravkl11/raganork-md/main/package.json";
+const REPO_URL = branding.repoGitUrl;
+const REMOTE_PACKAGE_URL = branding.packageJsonUrl;
 
 // plugins/ holds installed gist plugins and hand edits; never block an update on them
 const SAFE_DIR = "plugins/";

@@ -6,6 +6,7 @@
 const { getBuffer } = require("./misc");
 const { getTotalUserCount } = require("../../core/store");
 const config = require("../../config");
+const branding = require("../../core/branding");
 const os = require("os");
 
 async function parseAliveMessage(template, messageObject) {
@@ -16,8 +17,8 @@ async function parseAliveMessage(template, messageObject) {
     const total = bytesToSize(os.totalmem());
     const totalUsers = await getTotalUserCount();
     const infoParts = config.BOT_INFO.split(";");
-    const botName = infoParts[0] || "My Bot";
-    const botOwner = infoParts[1] || "N/A";
+    const botName = infoParts[0] || branding.name;
+    const botOwner = infoParts[1] || branding.owner;
     const botVersion = config.VERSION || "1.0.0";
     const mode = config.MODE || "private";
     const serverOS = os.platform() === "linux" ? "Linux" : "Unknown OS";

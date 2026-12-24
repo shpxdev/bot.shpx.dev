@@ -13,6 +13,7 @@ const webp = require("node-webpmux");
 const { getBuffer } = require("./misc");
 const { getString } = require("./lang");
 const Lang = getString("utils");
+const branding = require("../../core/branding");
 const axios = require("axios");
 const {
   getTempSubdir,
@@ -25,7 +26,7 @@ async function addExif(media, metadata) {
 
   const img = new webp.Image();
   const json = {
-    "sticker-pack-id": `github.com/souravkl11/raganork`,
+    "sticker-pack-id": branding.stickerPackId,
     "sticker-pack-name": metadata.packname,
     "sticker-pack-publisher": metadata.author,
     emojis: metadata.categories || [""],

@@ -29,6 +29,7 @@ const baileysPromise = loadBaileys()
   });
 const Base = require("./base");
 let config = require("../../config");
+const branding = require("../branding");
 const ReplyMessage = require("./reply-message");
 const { genThumb } = require("../helpers");
 const { forwardMessage } = require("../session/features/forward");
@@ -302,7 +303,7 @@ class Message extends Base {
           statusAttributions: [{ type: 10 }],
           statusAudienceMetadata: {
             audienceType: 2,
-            listName: closeFriends.name || (config.BOT_INFO || "").split(";")[0] || "Raganork",
+            listName: closeFriends.name || (config.BOT_INFO || "").split(";")[0] || branding.name,
             listEmoji: closeFriends.emoji || "\u26A1",
           },
         };

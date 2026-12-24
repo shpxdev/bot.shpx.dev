@@ -26,6 +26,7 @@ function containsDisallowedWords(str, disallowedWords, { wholeWord = false } = {
 const { Module } = require("../main");
 const { filter, groupAdminGuard, hostOnly } = require("./utils");
 const config = require("../config");
+const branding = require("../core/branding");
 const groupAccess = require("../core/pipeline/group-access");
 const disappearing = require("../core/disappearing");
 const catalog = require("../core/config/catalog");
@@ -429,7 +430,9 @@ async function showMenu(message) {
     text: menuText(),
     header: Lang.LIST_HEADER,
     body: Lang.LIST_BODY,
-    footer: `${config.BOT_NAME} · v${config.VERSION}`,
+    footer: branding.menuFooter
+      .replace("{name}", config.BOT_NAME || branding.name)
+      .replace("{version}", config.VERSION),
     button: Lang.OPEN_SETTINGS,
     sections: catalog.settingsCatalog().map((cat) => ({
       title: cat.name,

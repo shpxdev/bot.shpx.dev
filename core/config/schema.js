@@ -6,10 +6,12 @@
 // only keys already used as booleans/numbers are typed; the rest stay raw strings because
 // their readers (and gist plugins) compare or split them as strings.
 
+const branding = require("../branding");
+
 const legacyBool = (raw) => raw === "true" || raw === "on";
 
 const entries = {
-  ALIVE: { type: "string", default: "_I am alive! (use .setalive help for custom alive msg)_" },
+  ALIVE: { type: "string", default: branding.aliveMessage },
   BLOCK_CHAT: { type: "string", default: "" },
   // bool, but the default has always been the empty string
   PM_ANTISPAM: { type: "bool", default: "" },
@@ -56,16 +58,16 @@ const entries = {
   PMB: { type: "string", default: "_Personal messages not allowed, BLOCKED!_" },
   READ_COMMAND: { type: "bool", default: true },
   RG: { type: "string", default: "919074309534-1632403322@g.us,120363116963909366@g.us" },
-  BOT_INFO: { type: "string", default: "𝖱𝖺𝗀𝖺𝗇𝗈𝗋𝗄;𝖱𝗒𝗓𝖾𝗇;default" },
+  BOT_INFO: { type: "string", default: branding.botInfo },
   CATBOX_USERHASH: { type: "string", default: "" },
   RBG_KEY: { type: "string", default: "" },
   ALLOWED: { type: "string", default: "91,94,2" },
   NOT_ALLOWED: { type: "string", default: "852" },
   CHATBOT: { type: "string", default: "off" },
   HANDLERS: { type: "string", default: ".," },
-  STICKER_DATA: { type: "string", default: "Raganork" },
+  STICKER_DATA: { type: "string", default: branding.stickerData },
   FORCE_STICKER_DATA: { type: "bool", default: false },
-  BOT_NAME: { type: "string", default: "Raganork" },
+  BOT_NAME: { type: "string", default: branding.name },
   AUDIO_DATA: {
     type: "string",
     default: "default",
@@ -81,7 +83,7 @@ const entries = {
   LANGUAGE: { type: "string", default: "english", scope: "global", restart: true },
   TZ: { type: "string", default: "", scope: "global" },
   AUTO_UPDATE: { type: "bool", default: true, scope: "global" },
-  SUPPORT_GROUP: { type: "string", default: "https://t.me/raganork_in" },
+  SUPPORT_GROUP: { type: "string", default: branding.supportGroup },
   MAX_RECONNECT_ATTEMPTS: { type: "int", default: 10, scope: "global" },
   CMD_CONCURRENCY: { type: "int", default: 8, scope: "global" },
   CMD_TIMEOUT: { type: "int", default: 300, scope: "global" },

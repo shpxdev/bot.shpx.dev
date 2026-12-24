@@ -5,6 +5,7 @@
 
 const { Module, commands } = require("../main");
 const config = require("../config");
+const branding = require("../core/branding");
 const axios = require("axios");
 const { setVar } = require("./manage");
 const { getString } = require("./utils/lang");
@@ -19,7 +20,7 @@ const fs = require("fs");
 const API_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models/";
 const DEFAULT_MODEL = "gemma-4-31b-it";
 const DEFAULT_SYSTEM_PROMPT =
-  "You are a helpful AI assistant named Raganork. Be concise, friendly, and informative.";
+  `You are a helpful AI assistant named ${branding.name}. Be concise, friendly, and informative.`;
 const REPLY_COOLDOWN_MS = 2000;
 
 const chatContexts = new Map();

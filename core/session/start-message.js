@@ -6,6 +6,7 @@
 const config = require("../../config");
 const { ownerTarget } = require("../identity");
 const { version } = require("../../package.json");
+const branding = require("../branding");
 const ui = require("../ui");
 
 function capitalizeFirstLetter(s) {
@@ -32,16 +33,31 @@ async function recordStartedVersion() {
   } catch (_) {}
 }
 
-function updateText(n) {
+function displayName(cfg) {
+  const name = String(
+    cfg?.BOT_NAME || (cfg?.BOT_INFO || "").split(";")[0] || branding.name,
+  ).trim();
+  return name || branding.name;
+}
+
+function updateText(n, cfg) {
   const { getString } = require("../../plugins/utils/lang");
   const lines = n.commits.map((m, i) => `${i + 1}• ${m}`).join("\n");
-  return getString("start_message").UPDATED.format(n.version) + (lines ? `\n\n${lines}` : "");
+  const updated = getString("start_message").UPDATED.replace(
+    /Raganork/g,
+    () => displayName(cfg),
+  );
+  return updated.format(n.version) + (lines ? `\n\n${lines}` : "");
 }
 
 function buildStartMessage(config, n = null) {
   const p = prefixOf(config);
+  const started = branding.startMessage.replace(
+    branding.name,
+    () => displayName(config),
+  );
   return (
-    (n ? `${updateText(n)}\n\n` : `*_Raganork started!_*\n\n`) +
+    (n ? `${updateText(n, config)}\n\n` : `${started}\n\n`) +
     `_Version:_ *v${version}*\n` +
     `_Mode:_ *${capitalizeFirstLetter(config.MODE || "private")}*\n` +
     `_Language:_ *${capitalizeFirstLetter(config.LANGUAGE || "english")}*\n` +
@@ -60,7 +76,7 @@ async function sendStartMessage(sock, cfg = config) {
   const target = ownerTarget(sock);
   const n = announce;
   if (cfg.DISABLE_START_MESSAGE) {
-    if (n) await sock.sendMessage(target, { text: updateText(n) });
+    if (n) await sock.sendMessage(target, { text: updateText(n, cfg) });
     return;
   }
   const text = buildStartMessage(cfg, n) + buttonsTip(cfg);

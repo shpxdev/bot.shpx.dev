@@ -7,6 +7,7 @@ const crypto = require("crypto");
 const fs = require("fs");
 const { loadBaileys } = require("../../helpers");
 const { logger } = require("../../../config");
+const branding = require("../../branding");
 const { storeMessage } = require("../../store");
 const { getBuffer } = require("../../net");
 const { getAlbumMessages } = require("./album-lookup");
@@ -131,7 +132,7 @@ async function albumMessage(bot, jid, array, quoted) {
       newsletterName: `WhatsApp`,
       contentType: 1,
       timestamp: new Date().toISOString(),
-      senderName: "Raganork",
+      senderName: branding.name,
       content: "Album Message",
       priority: "high",
       status: "sent",
