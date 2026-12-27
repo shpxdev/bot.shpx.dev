@@ -22,8 +22,13 @@ async function bingImages(q, query, headers, safeSearch) {
     ...query,
     q,
     adlt: safeSearch ? "strict" : "off",
+    safeSearch: safeSearch ? "Strict" : "Off",
   });
-  const html = await request(`https://www.bing.com/images/async?${params}`, headers);
+  const html = await request(`https://www.bing.com/images/async?${params}`, {
+    ...headers,
+    // the query params alone are not always honoured; Bing reads the ADLT cookie
+    Cookie: `SRCHHPGUSR=ADLT=${safeSearch ? "STRICT" : "OFF"}`,
+  });
   const urls = [];
   for (const [, attr] of html.matchAll(/\sm="(\{[^"]*\})"/g)) {
     try {
@@ -37,7 +42,12 @@ async function bingImages(q, query, headers, safeSearch) {
 
 async function duckImages(q, headers, safeSearch) {
   const page = await request(
-    `https://duckduckgo.com/?${new URLSearchParams({ q, iax: "images", ia: "images" })}`,
+    `https://duckduckgo.com/?${new URLSearchParams({
+      q,
+      iax: "images",
+      ia: "images",
+      kp: safeSearch ? "1" : "-2",
+    })}`,
     headers
   );
   const vqd = page.match(/vqd=["']?([\d-]+)/)?.[1];
