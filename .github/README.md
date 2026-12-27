@@ -66,9 +66,9 @@ Set variables in `.env` or in the `environment` section. The full list of bot se
 | `SESSION` | `pair` (code) or `qr` |
 | `DATA_DIR` | Database folder on the host |
 | `TZ` | Time zone |
-| `AUTO_UPDATE` | Keep at `false`: the original updater would pull code from its repository |
+| `AUTO_UPDATE` | Choose `true` only if you deploy directly on your host, if you use Docker set `false` |
 
-Do not run the bot's `.update` command, for the same reason.
+Also not run the bot's `.update` command on docker for the same reason.
 
 
 
@@ -77,14 +77,14 @@ Modified, unofficial version of [Raganork-MD](https://github.com/souravkl11/raga
 #### Changes from the original
 
 - `core/private.js` (an obfuscated proprietary module that called the author's private backend) replaced with a neutral module: calls to that backend (sessions, announcement feed, third-party APIs) are removed.
-- Direct login with a pairing code or QR code (`SESSION=pair` / `qr`), no third-party session generator.
+- Direct login with a pairing code or QR code (`SESSION=pair` / `qr`), no third-party session generator linked to a proprietary server.
 - Automatic bot updates disabled (`AUTO_UPDATE=false`).
 - Docker deployment (`Dockerfile.fork`, `compose.yml`).
 - GitHub CI: plugin load test, dependency tracking (Dependabot), weekly sync with the upstream repository.
 
 #### Unavailable features
 
-Features that went through the author's proprietary backend answer "feature unavailable": TikTok, Instagram, Facebook, Pinterest and Spotify downloaders, lyrics, music recognition, some TTS voices, `attp`, webp to mp4 conversion. The rest of the bot (groups, antispam, antidemote, scheduling, filters, warnings) does not depend on that module.
+Features that went through the author's proprietary backend won't work: TikTok, Instagram, Facebook, Pinterest and Spotify downloaders, lyrics, music recognition, some TTS voices, `attp`, webp to mp4 conversion. The rest of the bot (groups, antispam, antidemote, scheduling, filters, warnings) does not depend on that module.
 
 > [!WARNING]
 > This project is provided "as is", without warranty of any kind (see the GPL-3.0 `LICENSE`, sections 15 and 16). It is not affiliated with, endorsed by or connected to WhatsApp or Meta Platforms, Inc.
