@@ -21,6 +21,9 @@ Module(
   },
   async (message, match) => {
     if (!(await hostOnly(message))) return;
+    if (platform.detect() === "docker") {
+      return await message.sendReply(Lang.DOCKER_BLOCKED);
+    }
     if (!(await updater.adoptZip())) {
       return await message.sendReply(
         Lang.NO_GIT

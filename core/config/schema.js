@@ -37,6 +37,7 @@ const entries = {
   GROUP_ACCESS: { type: "string", default: "", command: "enablegroup" },
   EPHEMERAL_HOURS: { type: "string", default: "", command: "disappear" },
   EPHEMERAL_CHATS: { type: "string", default: "", command: "disappear" },
+  IMG_SAFESEARCH_OFF: { type: "string", default: "", command: "img" },
   ALIASES: { type: "string", default: "" },
   ANTI_BOT: { type: "string", default: "" },
   ANTISPAM_COUNT: { type: "string", default: "6/10" },

@@ -321,7 +321,7 @@ events.on("timezone:changed", () => {
 const detectPlatform = () => platform.detect();
 
 function supportsAutoUpdate() {
-  return !!config.AUTO_UPDATE;
+  return !!config.AUTO_UPDATE && detectPlatform() !== "docker";
 }
 
 // container files reset on restart, and yarn can't run there
@@ -333,7 +333,7 @@ const deploysOnRender = () => detectPlatform() === "render" && !!config.RENDER_A
 
 // callers that overlap share one run
 function performAutoUpdate(run = {}) {
-  if (!config.AUTO_UPDATE || renderDeployStarted) return Promise.resolve(false);
+  if (!supportsAutoUpdate() || renderDeployStarted) return Promise.resolve(false);
   updateRun ??= runAutoUpdate(run).finally(() => {
     updateRun = null;
     replacingFiles = false;

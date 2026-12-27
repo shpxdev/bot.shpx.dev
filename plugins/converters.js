@@ -21,6 +21,8 @@ const { sendZap, sendSpoiler } = require("../core/session/features/new-media");
 const { getFullMessage } = require("../core/store");
 const { ReplyMessage } = require("../core/constructors");
 const { helpPrefix } = require("../core/plugins/registry");
+const { safeSearchFor, setSafeSearch } = require("../core/image-search");
+const { setVar } = require("./manage");
 const { fetchPublic } = require("./utils/upload");
 const tts = require("./utils/tts");
 const {
@@ -95,14 +97,44 @@ Module(
     pattern: "img ?(.*)",
     use: "search",
     desc: Lang.SEARCHES_FOR_AN_IMAGE_ON,
+    usage: ".img <query> [, count] | .img safesearch on|off",
   },
   async (message, match) => {
-    if (!match[1]) return await message.send(Lang.NEED_A_SEARCH_TERM);
-    let splitInput = match[1].split(",");
+    const input = (match[1] || "").trim();
+    const safeSearchArgs = input.match(/^safesearch(?:\s+(on|off))?$/i);
+    if (safeSearchArgs) {
+      if (!message.isGroup) return await message.sendReply(Lang.IMG_SAFESEARCH_GROUP_ONLY);
+      const setting = safeSearchArgs[1]?.toLowerCase();
+      if (!setting) {
+        return await message.sendReply(
+          Lang.IMG_SAFESEARCH_STATUS
+            .format(safeSearchFor(message.jid) ? Lang.IMG_SAFESEARCH_ON : Lang.IMG_SAFESEARCH_OFF)
+            .replaceAll("{p}", helpPrefix())
+        );
+      }
+      if (!message.fromOwner) return await message.sendReply(Lang.IMG_SAFESEARCH_OWNER_ONLY);
+      const on = setting === "on";
+      await setVar("IMG_SAFESEARCH_OFF", setSafeSearch(config.IMG_SAFESEARCH_OFF, message.jid, on));
+      return await message.sendReply(on ? Lang.IMG_SAFESEARCH_TURNED_ON : Lang.IMG_SAFESEARCH_TURNED_OFF);
+    }
+
+    if (!input) {
+      const status = message.isGroup
+        ? Lang.IMG_HELP_GROUP.format(
+            safeSearchFor(message.jid) ? Lang.IMG_SAFESEARCH_ON : Lang.IMG_SAFESEARCH_OFF
+          )
+        : Lang.IMG_HELP_PRIVATE;
+      return await message.sendReply(
+        Lang.IMG_HELP.format(status).replaceAll("{p}", helpPrefix())
+      );
+    }
+    let splitInput = input.split(",");
     let count = clampInt(splitInput[1], 1, 10, 5);
     await message.send(Lang.SEARCHING_FOR_IMAGES.format(count));
 
-    const results = await gis(splitInput[0], count * 3);
+    const results = await gis(splitInput[0], count * 3, {
+      safeSearch: safeSearchFor(message.jid),
+    });
     if (results.length < 1) return await message.send(Lang.NO_RESULTS_FOUND);
 
     const imagesToSend = [];

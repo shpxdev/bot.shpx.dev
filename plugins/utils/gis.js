@@ -15,8 +15,14 @@ async function request(url, headers) {
   return res.text();
 }
 
-async function bingImages(q, query, headers) {
-  const params = new URLSearchParams({ mmasync: "1", count: "35", ...query, q });
+async function bingImages(q, query, headers, safeSearch) {
+  const params = new URLSearchParams({
+    mmasync: "1",
+    count: "35",
+    ...query,
+    q,
+    adlt: safeSearch ? "strict" : "off",
+  });
   const html = await request(`https://www.bing.com/images/async?${params}`, headers);
   const urls = [];
   for (const [, attr] of html.matchAll(/\sm="(\{[^"]*\})"/g)) {
@@ -29,14 +35,20 @@ async function bingImages(q, query, headers) {
   return urls;
 }
 
-async function duckImages(q, headers) {
+async function duckImages(q, headers, safeSearch) {
   const page = await request(
     `https://duckduckgo.com/?${new URLSearchParams({ q, iax: "images", ia: "images" })}`,
     headers
   );
   const vqd = page.match(/vqd=["']?([\d-]+)/)?.[1];
   if (!vqd) throw new Error("image search: no vqd token");
-  const params = new URLSearchParams({ l: "us-en", o: "json", q, vqd, p: "1" });
+  const params = new URLSearchParams({
+    l: "us-en",
+    o: "json",
+    q,
+    vqd,
+    p: safeSearch ? "1" : "-2",
+  });
   const body = await request(`https://duckduckgo.com/i.js?${params}`, {
     ...headers,
     Referer: "https://duckduckgo.com/",
@@ -50,16 +62,22 @@ async function gis(searchTerm, limit, options = {}) {
   if (typeof options !== "object") return [];
 
   const { query = {}, userAgent = USER_AGENT } = options;
+  const requested = options.safeSearch ?? options.safesearch ?? true;
+  const safeSearch = !(
+    requested === false ||
+    requested === 0 ||
+    /^(off|false|0|no)$/i.test(String(requested).trim())
+  );
   const headers = { "User-Agent": userAgent, "Accept-Language": "en-US,en;q=0.9" };
   let urls = [];
   try {
-    urls = await bingImages(searchTerm, query, headers);
+    urls = await bingImages(searchTerm, query, headers, safeSearch);
   } catch (e) {
     console.log("Bing image search failed:", e.message);
   }
   if (!urls.length) {
     try {
-      urls = await duckImages(searchTerm, headers);
+      urls = await duckImages(searchTerm, headers, safeSearch);
     } catch (e) {
       console.log("DuckDuckGo image search failed:", e.message);
     }
