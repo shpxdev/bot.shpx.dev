@@ -17,15 +17,22 @@ const {
   searchYoutube,
   sendYoutubeAudio,
   youtubeUrlFrom,
-  videoIdOf,
   assertWithinLimits,
-  qualityMenuText,
+  qualityList,
   failureText,
 } = require("./utils/yt");
 
+const EXPLAINED_ERRORS = new Set([
+  "YT_LIMIT",
+  "YT_LOGIN_REQUIRED",
+  "YT_COOKIE_REQUIRED",
+  "YT_COOKIE_EXPIRED",
+  "YT_RATE_LIMITED",
+]);
+
 const URL_PATTERNS = {
   instagram:
-    /^https?:\/\/(?:www\.)?instagram\.com\/(?:p\/[A-Za-z0-9_-]+\/?|share\/(?:(?:p|reel|tv)\/)?[A-Za-z0-9_-]+\/?|reel\/[A-Za-z0-9_-]+\/?|tv\/[A-Za-z0-9_-]+\/?|stories\/[A-Za-z0-9_.-]+\/\d+\/?)(?:[?&].*)?$/i,
+    /^https?:\/\/(?:www\.)?instagram\.com\/(?:p\/[A-Za-z0-9_-]+\/?|share\/(?:(?:p|reel|tv)\/)?[A-Za-z0-9_-]+\/?|reels?\/audio\/\d+\/?|reel\/[A-Za-z0-9_-]+\/?|tv\/[A-Za-z0-9_-]+\/?|stories\/[A-Za-z0-9_.-]+\/\d+\/?)(?:[?&].*)?$/i,
   youtube:
     /^https?:\/\/(?:www\.)?(?:youtube\.com\/(?:watch\?v=|shorts\/[A-Za-z0-9_-]+\/?)|youtu\.be\/)([A-Za-z0-9_-]{11})?(?:[\?&].*)?$/i,
   spotify:
@@ -93,15 +100,15 @@ async function downloadYoutube(message, text, link) {
 
     const info = await getVideoInfo(url);
     assertWithinLimits(info);
-    const menu = qualityMenuText(info, videoIdOf(url) || info.videoId || "");
-    if (!menu) {
+    const list = qualityList(info, url);
+    if (!list) {
       await message.react("❌");
       return;
     }
-    await message.sendReply(menu);
+    await message.sendList(list);
   } catch (err) {
     if (config.DEBUG) console.error("[AutoDL YT]", err?.message || err);
-    if (err.code === "YT_LIMIT" || err.code === "YT_LOGIN_REQUIRED") await message.sendReply(failureText(err));
+    if (EXPLAINED_ERRORS.has(err.code)) await message.sendReply(failureText(err));
     else await message.react("❌");
   }
 }
@@ -110,11 +117,18 @@ async function downloadInstagram(message, urls) {
   const allMediaUrls = [];
   const quotedMessage = message.reply_message ? message.quoted : message.data;
 
-  const { checkRedirect } = require("./social");
+  let audioSent = false;
+
+  const { checkRedirect, isInstagramAudio, sendInstagramAudio } = require("./social");
 
   for (const link of urls) {
     try {
       const url = await checkRedirect(link);
+      if (isInstagramAudio(url)) {
+        await sendInstagramAudio(message, url, quotedMessage);
+        audioSent = true;
+        continue;
+      }
       const downloadResult = await downloadGram(url);
       if (downloadResult && downloadResult.length) {
         allMediaUrls.push(...downloadResult);
@@ -125,6 +139,7 @@ async function downloadInstagram(message, urls) {
   }
 
   if (!allMediaUrls.length) {
+    if (audioSent) return;
     await message.react("❌");
     return;
   }
