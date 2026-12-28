@@ -345,6 +345,31 @@ function qualityMenuText(info, videoId) {
   return text + Lang.QUALITY_FOOTER;
 }
 
+// null when the video has no formats to pick from
+function qualityList(info, url) {
+  const text = qualityMenuText(info, videoIdOf(url) || info.videoId || "");
+  if (!text) return null;
+  const ui = require("../../core/ui");
+  const strings = getString("youtube");
+  return {
+    text,
+    header: strings.SELECT_QUALITY,
+    body: strings.QUALITY_BODY.format(info.title),
+    footer: "YouTube",
+    button: strings.CHOOSE_QUALITY,
+    sections: [
+      {
+        title: strings.QUALITIES,
+        rows: qualityOptions(info).map((o) => ({
+          title: o.audio ? strings.AUDIO_ONLY : o.quality,
+          description: o.size ? `~ ${formatBytes(o.size)}` : "",
+          id: o.audio ? ui.cmd("yta", url) : ui.cmd("video", url, o.quality),
+        })),
+      },
+    ],
+  };
+}
+
 async function fetchCover(thumbnail, files) {
   try {
     if (!(await isPublicHttpUrl(thumbnail))) return null;
@@ -432,6 +457,9 @@ function failureText(error) {
   if (error.code === "YT_LOGIN_REQUIRED") {
     return Lang.LOGIN_REQUIRED;
   }
+  if (error.code === "YT_COOKIE_REQUIRED") return Lang.COOKIE_REQUIRED;
+  if (error.code === "YT_COOKIE_EXPIRED") return Lang.COOKIE_EXPIRED;
+  if (error.code === "YT_RATE_LIMITED") return Lang.RATE_LIMITED;
   const message = error.primary || error.message || "";
   if (/LOGIN_REQUIRED|not a bot/i.test(message)) return Lang.SIGNIN_CHECK;
   if (/AGE_CHECK_REQUIRED|AGE_VERIFICATION_REQUIRED|confirm your age/i.test(message)) return Lang.AGE_RESTRICTED;
@@ -540,6 +568,7 @@ module.exports = {
   assertWithinLimits,
   qualityMenuText,
   qualityOptions,
+  qualityList,
   formatBytes,
   parseSize,
   failureText,

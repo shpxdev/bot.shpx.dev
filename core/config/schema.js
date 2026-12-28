@@ -51,6 +51,7 @@ const entries = {
   CALL_REJECT_MESSAGE: { type: "string", default: "" },
   CALL_AI_VOICE: { type: "string", default: "" },
   CALL_VOICEMAIL: { type: "bool", default: false },
+  CALL_VOICEMAIL_EXCLUDED: { type: "string", default: "" },
   CALL_VOICEMAIL_DELAY: { type: "string", default: "15" },
   CALL_VOICEMAIL_SECONDS: { type: "string", default: "60" },
   CALL_VOICEMAIL_GREETING: { type: "string", default: "" },
@@ -95,6 +96,8 @@ const entries = {
   LOG_LEVEL: { type: "string", default: "warn", scope: "global", external: true },
   HTTP_KEY: { type: "string", default: "", scope: "global" },
   RENDER_API_KEY: { type: "string", default: "", scope: "global", external: true },
+  HEROKU_API_KEY: { type: "string", default: "", scope: "global", external: true },
+  HEROKU_APP_NAME: { type: "string", default: "", scope: "global", external: true },
 };
 
 const FALLBACK = Object.freeze({ type: "string", scope: "session", restart: false });
