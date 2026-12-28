@@ -7,7 +7,10 @@ package meowcaller
 
 import (
 	"context"
+	"fmt"
+	"net"
 	"sync"
+	"time"
 
 	waBinary "github.com/polymorfa/hypermeow/binary"
 	"github.com/rs/zerolog"
@@ -51,7 +54,7 @@ func StartHosted(cfg HostedConfig, log zerolog.Logger, src AudioSource, sink Aud
 	for _, ep := range cfg.Endpoints {
 		rd.endpoints = append(rd.endpoints, relayEndpoint{
 			relayName: ep.Name, tokenID: ep.TokenID, authTokenID: ep.AuthTokenID, isFNA: ep.FNA,
-			addresses: []relayAddress{{ipv4: ep.IP, port: ep.Port}},
+			addresses: []relayAddress{{ipv4: ep.IP, port: 3480}},
 		})
 	}
 	e := &engine{c: &Client{log: log}, calls: map[string]*engineCall{}}
@@ -71,7 +74,10 @@ func StartHosted(cfg HostedConfig, log zerolog.Logger, src AudioSource, sink Aud
 	}
 	h := &HostedCall{eng: e, id: cfg.CallID, cancel: cancel}
 	go func() {
-		err := e.runMedia(ctx, cfg.CallID, call, cfg.CallKey, cfg.SelfLID, cfg.PeerLID, rd, cfg.Inbound)
+		err := e.keepFirstReachable(ctx, rd)
+		if err == nil {
+			err = e.runMedia(ctx, cfg.CallID, call, cfg.CallKey, cfg.SelfLID, cfg.PeerLID, rd, cfg.Inbound)
+		}
 		if ctx.Err() != nil {
 			err = nil
 		}
@@ -79,6 +85,35 @@ func StartHosted(cfg HostedConfig, log zerolog.Logger, src AudioSource, sink Aud
 		done(err)
 	}()
 	return h
+}
+
+// keepFirstReachable dials every relay at once and keeps the first that answers,
+// since the preferred one is not always reachable.
+func (e *engine) keepFirstReachable(ctx context.Context, rd *relayData) error {
+	results := make(chan int, len(rd.endpoints))
+	for i, ep := range rd.endpoints {
+		addr := &net.UDPAddr{IP: net.ParseIP(ep.addresses[0].ipv4), Port: int(ep.addresses[0].port)}
+		go func() {
+			start := time.Now()
+			ch, err := e.dialRelay(ctx, addr)
+			if err != nil {
+				e.c.log.Info().Str("relay_name", ep.relayName).Str("addr", addr.String()).Err(err).Msg("relay probe failed")
+				results <- -1
+				return
+			}
+			e.c.log.Info().Str("relay_name", ep.relayName).Str("addr", addr.String()).Dur("ms", time.Since(start)).Msg("relay probe ok")
+			results <- i
+			ch.Close()
+		}()
+	}
+	total := len(rd.endpoints)
+	for range total {
+		if i := <-results; i >= 0 {
+			rd.endpoints = []relayEndpoint{rd.endpoints[i]}
+			return nil
+		}
+	}
+	return fmt.Errorf("no relay answered (%d tried)", total)
 }
 
 // Rekey follows the device that actually answered.
