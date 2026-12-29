@@ -13,6 +13,7 @@ import (
 	"io"
 	"os"
 	"sync"
+	"time"
 
 	"github.com/purpshell/meowcaller"
 	"github.com/rs/zerolog"
@@ -29,6 +30,9 @@ type header struct {
 	Msg    string  `json:"msg,omitempty"`
 	PeerID string  `json:"peerLid,omitempty"`
 	Cfg    *config `json:"cfg,omitempty"`
+
+	Timestamp   uint32 `json:"timestamp,omitempty"`
+	Orientation int    `json:"orientation,omitempty"`
 }
 
 type config struct {
@@ -140,6 +144,29 @@ func (s *sink) WriteFrame(frame []float32) error {
 
 func (s *sink) Close() error { return nil }
 
+// videoSink forwards the peer's H.264 access units, stamped on the 90 kHz video clock.
+type videoSink struct {
+	key         string
+	since       time.Time
+	orientation int
+}
+
+func (v *videoSink) SetOrientation(o int) { v.orientation = o }
+
+func (v *videoSink) WriteVideo(unit []byte) error {
+	if v.since.IsZero() {
+		v.since = time.Now()
+	}
+	send(header{
+		Type: "video", CallID: v.key,
+		Timestamp:   uint32(time.Since(v.since).Microseconds() * 9 / 100),
+		Orientation: max(v.orientation, 0),
+	}, unit)
+	return nil
+}
+
+func (v *videoSink) Close() error { return nil }
+
 type session struct {
 	call *meowcaller.HostedCall
 	q    *queue
@@ -198,7 +225,7 @@ func start(c *config, log zerolog.Logger) {
 	}
 	s := &session{q: queueFor(c.Key)}
 	sessions[c.Key] = s
-	s.call = meowcaller.StartHosted(cfg, log.With().Str("call", c.CallID).Logger(), s.q, &sink{key: c.Key}, func(err error) {
+	s.call = meowcaller.StartHosted(cfg, log.With().Str("call", c.CallID).Logger(), s.q, &sink{key: c.Key}, &videoSink{key: c.Key}, func(err error) {
 		mu.Lock()
 		current := sessions[c.Key] == s
 		if current {
@@ -268,8 +295,18 @@ func main() {
 			q := queueFor(h.CallID)
 			mu.Unlock()
 			q.clear()
+			mu.Lock()
+			if s := sessions[h.CallID]; s != nil {
+				s.call.StopVideo()
+			}
+			mu.Unlock()
 		case "playVideo":
-			send(header{Type: "event", CallID: h.CallID, Event: "error", Detail: "video is not supported by this engine"}, nil)
+			mu.Lock()
+			s := sessions[h.CallID]
+			mu.Unlock()
+			if s != nil {
+				s.call.PlayVideo(body)
+			}
 		}
 	}
 }

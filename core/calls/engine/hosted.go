@@ -6,6 +6,7 @@
 package meowcaller
 
 import (
+	"bytes"
 	"context"
 	"fmt"
 	"net"
@@ -42,14 +43,15 @@ type HostedConfig struct {
 type HostedCall struct {
 	eng    *engine
 	id     string
+	ctx    context.Context
 	cancel context.CancelFunc
 
-	mu      sync.Mutex
-	pending string
+	mu        sync.Mutex
+	stopVideo context.CancelFunc
 }
 
 // StartHosted runs the media loop until Stop, or until it fails (reported through done).
-func StartHosted(cfg HostedConfig, log zerolog.Logger, src AudioSource, sink AudioSink, done func(error)) *HostedCall {
+func StartHosted(cfg HostedConfig, log zerolog.Logger, src AudioSource, sink AudioSink, video VideoSink, done func(error)) *HostedCall {
 	rd := &relayData{relayKeyASCII: cfg.RelayKey, relayTokens: cfg.Tokens}
 	for _, ep := range cfg.Endpoints {
 		rd.endpoints = append(rd.endpoints, relayEndpoint{
@@ -62,6 +64,7 @@ func StartHosted(cfg HostedConfig, log zerolog.Logger, src AudioSource, sink Aud
 
 	call := &Call{eng: e, id: cfg.CallID, player: NewPlayer(), sink: sink}
 	call.player.Play(src)
+	call.ReceiveVideo(video)
 
 	direction := CallDirectionOutgoing
 	if cfg.Inbound {
@@ -72,7 +75,7 @@ func StartHosted(cfg HostedConfig, log zerolog.Logger, src AudioSource, sink Aud
 		call: call, callKey: cfg.CallKey, relay: rd, selfLID: cfg.SelfLID, peerLID: cfg.PeerLID,
 		direction: direction, started: true, cancel: cancel,
 	}
-	h := &HostedCall{eng: e, id: cfg.CallID, cancel: cancel}
+	h := &HostedCall{eng: e, id: cfg.CallID, ctx: ctx, cancel: cancel}
 	go func() {
 		err := e.keepFirstReachable(ctx, rd)
 		if err == nil {
@@ -130,6 +133,89 @@ func (h *HostedCall) Rekey(peerLID string) error {
 		return fn(peerLID)
 	}
 	return nil
+}
+
+// videoFPS must match the rate the host encodes at (core/calls/video.js).
+const videoFPS = 15
+
+// PlayVideo sends an Annex-B H.264 clip, one access unit per frame interval,
+// replacing any clip still playing.
+func (h *HostedCall) PlayVideo(h264 []byte) {
+	ctx, cancel := context.WithCancel(h.ctx)
+	h.mu.Lock()
+	if h.stopVideo != nil {
+		h.stopVideo()
+	}
+	h.stopVideo = cancel
+	h.mu.Unlock()
+
+	units := splitAccessUnits(h264)
+	go func() {
+		defer cancel()
+		const step = time.Second / videoFPS
+		tick := time.NewTicker(step)
+		defer tick.Stop()
+		for len(units) > 0 {
+			select {
+			case <-ctx.Done():
+				return
+			case <-tick.C:
+			}
+			// the sender only exists once the relay is connected
+			if h.videoReady() && h.eng.sendVideoFrame(h.id, units[0], step) == nil {
+				units = units[1:]
+			}
+		}
+	}()
+}
+
+// StopVideo drops the clip being sent.
+func (h *HostedCall) StopVideo() {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	if h.stopVideo != nil {
+		h.stopVideo()
+	}
+}
+
+func (h *HostedCall) videoReady() bool {
+	h.eng.mu.Lock()
+	defer h.eng.mu.Unlock()
+	m := h.eng.calls[h.id]
+	if m == nil || m.videoTx == nil {
+		return false
+	}
+	if !m.localVideo {
+		m.localVideo = true
+		m.videoTx.enable(false)
+	}
+	return true
+}
+
+// splitAccessUnits cuts a stream at its access unit delimiters.
+func splitAccessUnits(h264 []byte) [][]byte {
+	delimiter := []byte{0, 0, 1, 9}
+	var units [][]byte
+	start := 0
+	for from := 0; ; {
+		i := bytes.Index(h264[from:], delimiter)
+		if i < 0 {
+			break
+		}
+		at := from + i
+		from = at + len(delimiter)
+		if at > 0 && h264[at-1] == 0 {
+			at--
+		}
+		if at > start {
+			units = append(units, h264[start:at])
+			start = at
+		}
+	}
+	if start < len(h264) {
+		units = append(units, h264[start:])
+	}
+	return units
 }
 
 // Stop ends the media loop.

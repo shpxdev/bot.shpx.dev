@@ -77,7 +77,10 @@ class MediaEngine extends EventEmitter {
     if (msg.type === "ready") resolve();
     else if (msg.type === "event") this.emit("event", msg.callId, msg.event, msg.detail);
     else if (msg.type === "pcm") this.emit("pcm", msg.callId, body);
-    else if (msg.type === "log") this.emit("log", msg.level, msg.msg);
+    else if (msg.type === "video") {
+      const { callId, timestamp = 0, orientation = 0 } = msg;
+      this.emit("video", callId, { data: body, timestamp, orientation });
+    } else if (msg.type === "log") this.emit("log", msg.level, msg.msg);
   }
 
   post(msg, body = Buffer.alloc(0)) {
@@ -106,8 +109,8 @@ class MediaEngine extends EventEmitter {
     this.post({ type: "play", callId }, Buffer.from(pcm));
   }
 
-  playVideo(callId) {
-    this.post({ type: "playVideo", callId });
+  playVideo(callId, h264) {
+    this.post({ type: "playVideo", callId }, Buffer.from(h264));
   }
 
   clear(callId) {
