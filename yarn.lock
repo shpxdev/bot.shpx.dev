@@ -1326,17 +1326,17 @@ events@^3.3.0:
   resolved "https://registry.yarnpkg.com/events/-/events-3.3.0.tgz#31a95ad0a924e2d2c419a813aeb2c4e878ea7400"
   integrity sha512-mQw+2fkQbALzQ7V0MY0IqdnXNOeTtP4r0lN9z7AAawCXgqea7bDii20AYrIBrFd/Hx0M2Ocz6S111CaFkUcb0Q==
 
-eventsource-parser@^4.1.3:
-  version "4.1.3"
-  resolved "https://registry.yarnpkg.com/eventsource-parser/-/eventsource-parser-4.1.3.tgz#365be753e773294b363516f01b2e26a12b834ec7"
-  integrity sha512-jZVIVilXZfAx6H20ZKKEj5dabbpD9ETmMj3uHsjMmgBzBHB6tsHrmdWB4mAiy3amtN6MOoVkfXRQu4wf1n88Rw==
+eventsource-parser@^4.1.4:
+  version "4.1.4"
+  resolved "https://registry.yarnpkg.com/eventsource-parser/-/eventsource-parser-4.1.4.tgz#ca58f8708718804cd95dbb59a04242ad736b6384"
+  integrity sha512-oBat9MkUJyVGLgg5EKCanCi0biP4cLLVkTHJz5hkvbjNeaYsGrg7avIlq1s0HzK8CvQgmWIjUzD5rG6JvleTIQ==
 
-eventsource@^5.1.7:
-  version "5.1.7"
-  resolved "https://registry.yarnpkg.com/eventsource/-/eventsource-5.1.7.tgz#fadc1a55148532ebb31763cb9520884ab8eca0e3"
-  integrity sha512-MzBqNWNpfn300CFN8Cj32IJTnt43aDh/rY+cZOxW7Ph8PreCzz1RnR6otijBoUPk1oep1/H9xQggUb86FUlRTw==
+eventsource@^5.1.8:
+  version "5.1.8"
+  resolved "https://registry.yarnpkg.com/eventsource/-/eventsource-5.1.8.tgz#55962343c90a2f270833d3410f2185a3104235b3"
+  integrity sha512-ouEam3q1dZbIKIbyG5fpah+M7GalGdNRjdP04ri4yERwSQzDQGmt28d906BYZ7Nhw3c8LOkkN6Vs6J3ZknHebQ==
   dependencies:
-    eventsource-parser "^4.1.3"
+    eventsource-parser "^4.1.4"
 
 exif-parser@^0.1.12:
   version "0.1.12"
@@ -2084,10 +2084,10 @@ node-cache@^5.1.2:
   dependencies:
     clone "2.x"
 
-node-cron@^4.6.0:
-  version "4.6.0"
-  resolved "https://registry.yarnpkg.com/node-cron/-/node-cron-4.6.0.tgz#5c854d4aeebade26cf6df79a795e8a4bae47583f"
-  integrity sha512-Si/bzYiKRHOB8/a99T2+SDGN582ONDMSTlJr5oCkT6GtnqPjZ2s10eoQRYkW9ZHwjVxONL+W8Fb+qR0AHMQsdg==
+node-cron@^4.6.2:
+  version "4.6.2"
+  resolved "https://registry.yarnpkg.com/node-cron/-/node-cron-4.6.2.tgz#fe04c97b89451d1af64256bc83e0461d4ac9ad2c"
+  integrity sha512-PWXJcZTIhLWupuQshh7rquSVzgMzadr5TJ/wzFL1AjX9xwrD3GuxjULoISReh36ie++LCkQg7EtTJBAdpwoNrg==
 
 node-fetch@^2.6.0, node-fetch@^2.6.1, node-fetch@^2.6.7:
   version "2.7.0"
