@@ -827,10 +827,10 @@ baileys-core@^0.6.1:
   resolved "https://registry.yarnpkg.com/baileys-core/-/baileys-core-0.6.1.tgz#8baae9b5b05012fa6103f4a4b27a3eb8c7c1055a"
   integrity sha512-drQflkpZlOfcmvOfJLNknQFncbo5grCFRPPIk4uSD4tmZ1JSCoSeWHbbVmBNgj2ScT59YPRvC9N0xsatrqLutg==
 
-baileys@7.2.4:
-  version "7.2.4"
-  resolved "https://registry.yarnpkg.com/baileys/-/baileys-7.2.4.tgz#ec9da26a491d48ee9bffe5e628914d14e5ce1872"
-  integrity sha512-4uw+0ZRzDiaJAuFtdDBqXTPObv1WvuPAXg7u1W+G4fApugXCbR0x8HJOtgkx78kpzuL87M39Ikkp0QNKgoM/vg==
+baileys@7.3.1:
+  version "7.3.1"
+  resolved "https://registry.yarnpkg.com/baileys/-/baileys-7.3.1.tgz#9090882a9f447a1b14c543c92c5e7a98e541713b"
+  integrity sha512-7suiKW6jq89/+OQRiDg8Qdv01+7h3vjR4emhAMphmpnJFoCiBIv9sSo/kuKqe31HQRkMGi/udlcL9RRPO1tl4Q==
   dependencies:
     "@cacheable/node-cache" "^1.4.0"
     "@hapi/boom" "^9.1.3"
