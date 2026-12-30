@@ -1,4 +1,4 @@
-FROM golang:1.25-alpine AS calls
+FROM golang:1.27-alpine AS calls
 RUN apk add --no-cache git
 WORKDIR /src
 RUN git clone https://github.com/purpshell/meowcaller.git . && git checkout 59cb69003f2b08f104786cb2d36c94f59e792eaa
